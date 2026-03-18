@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8f9fa;
+            margin: 0;
+        }
+
+        header {
+            background: #ff4d4d;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 150px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e60000;
+        }
+
+        .food-card {
+            background: #fff;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+<header>🍔 Food Ordering System (Smart App)</header>
+
+<div class="container">
+
+<!-- Add Food -->
+<div class="box">
+    <h3>Add Food</h3>
+    <input id="name" placeholder="Food Name">
+    <input id="category" placeholder="Category">
+    <input id="price" placeholder="Price">
+    <button onclick="addFood()">Add</button>
+</div>
+
+<!-- Food List -->
+<div class="box">
+    <h3>🍽 Food Menu</h3>
+    <button onclick="getFoods()">Load Foods</button>
+    <div id="foodList"></div>
+</div>
+
+<!-- Place Order -->
+<div class="box">
+    <h3>🛒 Place Order</h3>
+    <input id="customer" placeholder="Customer">
+    <input id="food" placeholder="Food Name">
+    <input id="qty" placeholder="Qty">
+    <input id="total" placeholder="Total">
+    <button onclick="placeOrder()">Order</button>
+</div>
+
+<!-- Order History -->
+<div class="box">
+    <h3>📜 Order History</h3>
+    <button onclick="getOrders()">Load Orders</button>
+    <ul id="orderList"></ul>
+</div>
+
+<!-- Meal Planner -->
+<div class="box">
+    <h3>🍱 Smart Meal Planner</h3>
+    <input id="budget" placeholder="Enter Budget">
+    <button onclick="getMealPlan()">Plan</button>
+    <ul id="mealList"></ul>
+</div>
+
+</div>
+
+<script>
+
+if (!localStorage.getItem("user")) {
+    window.location.href = "/login.html";
+}
+
+function addFood() {
+    fetch('/foods', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: name.value,
+            category: category.value,
+            price: price.value
+        })
+    }).then(() => alert("Food Added"));
+}
+
+function placeOrder() {
+    fetch('/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            customerName: customer.value,
+            foodName: food.value,
+            quantity: qty.value,
+            totalPrice: total.value
+        })
+    }).then(() => alert("Order Placed"));
+}
+
+function getFoods() {
+    fetch('/foods')
+    .then(res => res.json())
+    .then(data => {
+        let container = document.getElementById("foodList");
+        container.innerHTML = "";
+
+        data.forEach(food => {
+            let div = document.createElement("div");
+            div.className = "food-card";
+            div.innerHTML = `<b>${food.name}</b> <br> ₹${food.price}`;
+            container.appendChild(div);
+        });
+    });
+}
+
+function getOrders() {
+    fetch('/orders')
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById("orderList");
+        list.innerHTML = "";
+
+        data.forEach(order => {
+            let li = document.createElement("li");
+            li.innerText = `${order.customerName} ordered ${order.foodName} (Qty: ${order.quantity})`;
+            list.appendChild(li);
+        });
+    });
+}
+
+function getMealPlan() {
+    let budget = document.getElementById("budget").value;
+
+    fetch(`/mealplanner?budget=${budget}`, { method: 'POST' })
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById("mealList");
+        list.innerHTML = "";
+
+        let total = 0;
+
+        data.forEach(food => {
+            let li = document.createElement("li");
+            li.innerText = `${food.name} - ₹${food.price}`;
+            total += food.price;
+            list.appendChild(li);
+        });
+
+        let totalLi = document.createElement("li");
+        totalLi.innerText = "Total: ₹" + total;
+        list.appendChild(totalLi);
+    });
+}
+
+
+
+</script>
+
+</body>
+</html>
