@@ -1,143 +1,238 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Food Ordering System</title>
+    <title>Food Ordering App</title>
+
     <style>
         body {
-            font-family: Arial;
-            background: #f8f9fa;
             margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f6f6f6;
         }
 
-        header {
-            background: #ff4d4d;
-            color: white;
-            padding: 15px;
-            font-size: 22px;
-            text-align: center;
+        .app {
+            display: flex;
         }
 
-        .container {
-            padding: 20px;
-        }
-
-        .box {
+        .sidebar {
+            width: 220px;
             background: white;
-            padding: 15px;
+            padding: 20px;
+            height: 100vh;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: #ff3d00;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
             margin: 15px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        input {
-            padding: 8px;
-            margin: 5px;
-            width: 150px;
-        }
-
-        button {
-            padding: 8px 12px;
-            background: #ff4d4d;
-            color: white;
-            border: none;
-            border-radius: 5px;
             cursor: pointer;
         }
 
-        button:hover {
-            background: #e60000;
+        .sidebar input {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 8px;
+            background: #ff3d00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .topbar input {
+            width: 60%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
         }
 
         .food-card {
-            background: #fff;
-            padding: 10px;
-            margin: 8px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 220px;
+            background: white;
+            margin: 10px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
+        .food-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .food-card .info {
+            padding: 10px;
+        }
+
+        .food-card button {
+            width: 100%;
+            padding: 8px;
+            background: #ff3d00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .cart {
+            width: 260px;
+            background: white;
+            padding: 20px;
+            height: 100vh;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .summary button {
+            width: 100%;
+            padding: 10px;
+            background: black;
+            color: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        li {
+            padding: 5px;
+        }
     </style>
 </head>
+
 <body>
 
-<header>🍔 Food Ordering System (Smart App)</header>
+<div class="app">
 
-<div class="container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🍔 FoodApp</h2>
+        <p>Hello, Ruthu 👋</p>
 
-<!-- Add Food -->
-<div class="box">
-    <h3>Add Food</h3>
-    <input id="name" placeholder="Food Name">
-    <input id="category" placeholder="Category">
-    <input id="price" placeholder="Price">
-    <button onclick="addFood()">Add</button>
-</div>
+        <ul>
+            <li onclick="showSection('home')">🏠 Dashboard</li>
+            <li onclick="showSection('meals')">🍱 Meals</li>
+            <li onclick="showSection('orders')">📜 Orders</li>
+            <li onclick="showSection('favorites')">❤️ Favorites</li>
+        </ul>
 
-<!-- Food List -->
-<div class="box">
-    <h3>🍽 Food Menu</h3>
-    <button onclick="getFoods()">Load Foods</button>
-    <div id="foodList"></div>
-</div>
+        <hr>
 
-<!-- Place Order -->
-<div class="box">
-    <h3>🛒 Place Order</h3>
-    <input id="customer" placeholder="Customer">
-    <input id="food" placeholder="Food Name">
-    <input id="qty" placeholder="Qty">
-    <input id="total" placeholder="Total">
-    <button onclick="placeOrder()">Order</button>
-</div>
+        <h4>Add Food</h4>
+        <input id="name" placeholder="Food Name">
+        <input id="price" placeholder="Price">
+        <button onclick="addFood()">Add Food</button>
+    </div>
 
-<!-- Order History -->
-<div class="box">
-    <h3>📜 Order History</h3>
-    <button onclick="getOrders()">Load Orders</button>
-    <ul id="orderList"></ul>
-</div>
+    <!-- MAIN -->
+    <div class="main">
 
-<!-- Meal Planner -->
-<div class="box">
-    <h3>🍱 Smart Meal Planner</h3>
-    <input id="budget" placeholder="Enter Budget">
-    <button onclick="getMealPlan()">Plan</button>
-    <ul id="mealList"></ul>
-</div>
+        <!-- HOME -->
+        <div id="homeSection">
+            <div class="topbar">
+                <input placeholder="🔍 Search food...">
+            </div>
+
+            <h2>🔥 Popular Foods</h2>
+            <div id="foodList" class="grid"></div>
+        </div>
+
+        <!-- MEALS -->
+        <div id="mealsSection" style="display:none;">
+            <h2>🍱 Meals</h2>
+            <input id="budget" placeholder="Enter Budget">
+            <button onclick="getMealPlan()">Plan</button>
+            <ul id="mealList"></ul>
+        </div>
+
+        <!-- ORDERS -->
+        <div id="ordersSection" style="display:none;">
+            <h2>📜 Orders</h2>
+            <button onclick="getOrders()">Load Orders</button>
+            <ul id="orderList"></ul>
+        </div>
+
+        <!-- FAVORITES -->
+        <div id="favoritesSection" style="display:none;">
+            <h2>❤️ Favorites</h2>
+            <ul id="favList"></ul>
+        </div>
+
+    </div>
+
+    <!-- CART -->
+    <div class="cart">
+        <h3>🛒 Your Order</h3>
+        <ul id="cartList"></ul>
+
+        <div class="summary">
+            <p>Total: ₹<span id="total">0</span></p>
+            <button onclick="checkout()">Order Now</button>
+        </div>
+
+        <hr>
+
+        <h4>🚚 Delivery Status</h4>
+        <p id="status">Not Started</p>
+    </div>
 
 </div>
 
 <script>
-
-if (!localStorage.getItem("user")) {
+    if (!localStorage.getItem("user")) {
     window.location.href = "/login.html";
 }
 
+let cart = [];
+let favorites = [];
+
+// ADD FOOD
 function addFood() {
+    const nameVal = document.getElementById("name").value;
+    const priceVal = document.getElementById("price").value;
+
+    if (!nameVal || !priceVal) {
+        alert("Please enter valid food details");
+        return;
+    }
+
     fetch('/foods', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            name: name.value,
-            category: category.value,
-            price: price.value
+            name: nameVal,
+            price: parseFloat(priceVal)
         })
-    }).then(() => alert("Food Added"));
+    }).then(() => {
+        alert("Food Added!");
+        getFoods();
+    });
 }
 
-function placeOrder() {
-    fetch('/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            customerName: customer.value,
-            foodName: food.value,
-            quantity: qty.value,
-            totalPrice: total.value
-        })
-    }).then(() => alert("Order Placed"));
-}
-
+// LOAD FOODS
 function getFoods() {
     fetch('/foods')
     .then(res => res.json())
@@ -146,54 +241,100 @@ function getFoods() {
         container.innerHTML = "";
 
         data.forEach(food => {
+
+            if (!food.name) return; // 🚨 FIX NULL
+
             let div = document.createElement("div");
             div.className = "food-card";
-            div.innerHTML = `<b>${food.name}</b> <br> ₹${food.price}`;
+
+            div.innerHTML = `
+                <img src="https://source.unsplash.com/300x200/?${food.name}">
+                <div class="info">
+                    <h4>${food.name}</h4>
+                    <p>⭐ 4.5 • ₹${food.price}</p>
+                    <button onclick="addToCart('${food.name}', ${food.price})">Add to Cart</button>
+                    <button onclick="addToFav('${food.name}')">❤️ Favorite</button>
+                </div>
+            `;
+
             container.appendChild(div);
         });
     });
 }
 
-function getOrders() {
-    fetch('/orders')
-    .then(res => res.json())
-    .then(data => {
-        let list = document.getElementById("orderList");
-        list.innerHTML = "";
+// CART
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+}
 
-        data.forEach(order => {
-            let li = document.createElement("li");
-            li.innerText = `${order.customerName} ordered ${order.foodName} (Qty: ${order.quantity})`;
-            list.appendChild(li);
-        });
+function updateCart() {
+    let list = document.getElementById("cartList");
+    let total = 0;
+
+    list.innerHTML = "";
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.name + " - ₹" + item.price;
+        total += item.price;
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+// FAVORITES
+function addToFav(name) {
+    favorites.push(name);
+    updateFav();
+}
+
+function updateFav() {
+    let list = document.getElementById("favList");
+    list.innerHTML = "";
+
+    favorites.forEach(f => {
+        let li = document.createElement("li");
+        li.innerText = f;
+        list.appendChild(li);
     });
 }
 
-function getMealPlan() {
-    let budget = document.getElementById("budget").value;
+// DELIVERY
+function checkout() {
+    let total = document.getElementById("total").innerText;
 
-    fetch(`/mealplanner?budget=${budget}`, { method: 'POST' })
-    .then(res => res.json())
-    .then(data => {
-        let list = document.getElementById("mealList");
-        list.innerHTML = "";
-
-        let total = 0;
-
-        data.forEach(food => {
-            let li = document.createElement("li");
-            li.innerText = `${food.name} - ₹${food.price}`;
-            total += food.price;
-            list.appendChild(li);
-        });
-
-        let totalLi = document.createElement("li");
-        totalLi.innerText = "Total: ₹" + total;
-        list.appendChild(totalLi);
-    });
+    if (confirm("Pay ₹" + total + "?")) {
+        alert("Payment Successful 💳");
+        showDelivery();
+    }
 }
 
+function showDelivery() {
+    let status = document.getElementById("status");
 
+    status.innerText = "Preparing...";
+    setTimeout(() => status.innerText = "Out for Delivery...", 3000);
+    setTimeout(() => status.innerText = "Delivered ✅", 6000);
+}
+
+// NAVIGATION
+function showSection(section) {
+
+    document.getElementById("homeSection").style.display = "none";
+    document.getElementById("mealsSection").style.display = "none";
+    document.getElementById("ordersSection").style.display = "none";
+    document.getElementById("favoritesSection").style.display = "none";
+
+    if (section === "home") document.getElementById("homeSection").style.display = "block";
+    if (section === "meals") document.getElementById("mealsSection").style.display = "block";
+    if (section === "orders") document.getElementById("ordersSection").style.display = "block";
+    if (section === "favorites") document.getElementById("favoritesSection").style.display = "block";
+}
+
+// AUTO LOAD
+getFoods();
 
 </script>
 

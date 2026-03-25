@@ -1,25 +1,33 @@
 <!DOCTYPE html>
 <html>
-<head>
-<title>Login</title>
-<style>
-body { font-family: Arial; text-align:center; margin-top:100px; }
-input { padding:10px; margin:5px; }
-button { padding:10px; background:red; color:white; border:none; }
-</style>
-</head>
 <body>
 
-<h2>🔐 Login</h2>
+<h2>Login</h2>
 
-<input id="username" placeholder="Enter Name"><br>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
 <button onclick="login()">Login</button>
 
 <script>
 function login() {
-    let user = document.getElementById("username").value;
-    localStorage.setItem("user", user);
-    window.location.href = "/";
+    fetch('/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username: username.value,
+            password: password.value
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data === "SUCCESS") {
+            localStorage.setItem("user", username.value);
+            window.location.href = "/";
+        } else {
+            alert("Invalid login");
+        }
+    });
 }
 </script>
 
